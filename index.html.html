@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankit Bansal — Product Manager | AI, FinTech &amp; BFSI</title>
+  <meta name="description" content="Product Manager portfolio of Ankit Bansal — specializing in banking AI automation, fintech workflows, and 0-to-1 product building." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headlines) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F0EFE9',
+            creamDark: '#E5E3DA',
+            gold: '#F9D783',
+            goldHover: '#F5C85A',
+            ink: '#191919',
+            muted: '#5A5A5A',
+            navy: '#0E1021',
+            coral: '#F94D1C',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #FFFFFF;
+      color: #191919;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Pill buttons matching Crito */
+    .btn-gold {
+      background-color: #F9D783;
+      color: #191919;
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold:hover {
+      background-color: #F5C85A;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -8px rgba(245, 200, 90, 0.55);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #191919;
+      border: 1.5px solid #191919;
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    .btn-outline:hover {
+      background-color: #191919;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background-color: #191919;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+    .btn-dark:hover {
+      background-color: #2E2E2E;
+      transform: translateY(-2px);
+    }
+
+    /* Case study cards */
+    .case-card {
+      transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  box-shadow 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+                  border-color 0.3s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px -18px rgba(25, 25, 25, 0.12);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .modal-hidden {
+      pointer-events: none;
+      opacity: 0;
+    }
+    .modal-hidden .modal-panel {
+      transform: translateY(20px) scale(0.98);
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body class="selection:bg-gold/60 selection:text-ink">
+
+  <!-- ==================== 1. HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-cream/90 backdrop-blur-md border-b border-ink/5">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
+      <!-- Left: Brand Icon + Wordmark -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-gold transition-transform group-hover:rotate-3">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </span>
+        <span class="font-heading text-[19px] font-bold tracking-tight text-ink">Ankit Bansal</span>
+      </a>
+
+      <!-- Center: Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-[15px] font-medium text-ink/80">
+        <a href="#home" class="transition-colors hover:text-ink">Home</a>
+        <a href="#about" class="transition-colors hover:text-ink">About</a>
+        <a href="#case-studies" class="transition-colors hover:text-ink">Case Studies</a>
+        <a href="#approach" class="transition-colors hover:text-ink">Experience</a>
+        <a href="#contact" class="transition-colors hover:text-ink">Contact</a>
+      </nav>
+
+      <!-- Right: Golden Yellow Pill CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="btn-gold hidden sm:inline-flex items-center gap-2 px-6 py-2.5 text-[14px]">
+          Let&rsquo;s Talk
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 bg-white text-ink md:hidden"
+        >
+          <svg id="menuIconOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobileMenu" class="hidden border-t border-ink/10 bg-cream px-6 py-5 md:hidden">
+      <div class="flex flex-col space-y-3.5 text-[16px] font-medium text-ink">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#case-studies" class="mobile-nav-link">Case Studies</a>
+        <a href="#approach" class="mobile-nav-link">Experience</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="#contact" class="btn-gold mt-2 inline-flex w-fit items-center gap-2 px-6 py-2.5 text-[14px]">
+          Let&rsquo;s Talk <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION (#F0EFE9) ==================== -->
+    <section id="home" class="relative overflow-hidden bg-cream pt-14 pb-20 md:pt-20 md:pb-24">
+      <!-- Subtle decorative background SVG squiggle (bottom-left, Crito-style) -->
+      <svg class="pointer-events-none absolute -bottom-10 -left-10 h-64 w-64 text-white/70" viewBox="0 0 200 200" fill="none">
+        <path d="M10 170C40 120 60 150 90 100C120 50 150 80 185 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M25 190C55 140 75 170 105 120C135 70 165 100 200 50" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+
+      <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-12 md:px-8">
+        <!-- Left Column: Headline, Subtitle & Pill CTAs -->
+        <div class="md:col-span-7">
+          <h1 class="font-heading text-[clamp(2.5rem,5.2vw,4.25rem)] font-extrabold leading-[1.08] tracking-tight text-ink">
+            Building Scalable Products &amp; AI Solutions
+          </h1>
+          <p class="mt-6 max-w-xl text-[17px] leading-[1.7] text-muted">
+            I&rsquo;m Ankit Bansal, a Product Manager specializing in banking AI automation, fintech workflows, and 0-to-1 product building—turning complex business problems into measurable growth.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#case-studies" class="btn-gold inline-flex items-center gap-2 px-7 py-3.5 text-[15px]">
+              View Case Studies
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="#contact" class="btn-outline inline-flex items-center gap-2 px-7 py-3.5 text-[15px]">
+              Download Resume
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Stylized PM Profile Card / Abstract Dashboard Visual -->
+        <div class="relative md:col-span-5">
+          <!-- Soft geometric backdrop shapes + SVG squiggles -->
+          <div class="pointer-events-none absolute -top-6 -right-4 h-48 w-48 rounded-full bg-gold/35 blur-2xl"></div>
+          <svg class="pointer-events-none absolute -top-8 right-6 h-24 w-24 text-ink/70" viewBox="0 0 100 100" fill="none">
+            <path d="M12 72C28 45 45 68 62 38C74 18 82 28 90 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="pointer-events-none absolute -bottom-6 -left-6 h-16 w-16 text-coral" viewBox="0 0 60 60" fill="none">
+            <path d="M30 8V52M8 30H52M14 14L46 46M46 14L14 46" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+
+          <!-- Main Floating PM Card -->
+          <div class="relative rounded-3xl border border-ink/10 bg-white p-6 shadow-[0_24px_60px_-24px_rgba(25,25,25,0.18)]">
+            <!-- Card Top Bar -->
+            <div class="flex items-center justify-between border-b border-ink/10 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gold font-heading text-[16px] font-bold text-ink">
+                  AB
+                </div>
+                <div>
+                  <p class="font-heading text-[15px] font-bold text-ink">Ankit Bansal</p>
+                  <p class="text-[12px] text-muted">Product Manager &middot; AI &amp; BFSI</p>
+                </div>
+              </div>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                Open to PM Roles
+              </span>
+            </div>
+
+            <!-- Impact Metrics Grid -->
+            <div class="mt-5 grid grid-cols-2 gap-3.5">
+              <div class="rounded-2xl bg-cream p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Experience</p>
+                <p class="mt-1 font-heading text-[24px] font-extrabold text-ink">10+ Yrs</p>
+                <p class="mt-0.5 text-[12px] text-muted">BFSI &amp; Enterprise</p>
+              </div>
+              <div class="rounded-2xl bg-gold p-4">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-ink/70">Domain Focus</p>
+                <p class="mt-1 font-heading text-[20px] font-extrabold leading-tight text-ink">Banking AI</p>
+                <p class="mt-0.5 text-[12px] text-ink/75">Automation &amp; LLMs</p>
+              </div>
+            </div>
+
+            <!-- Active Initiatives Strip -->
+            <div class="mt-4 space-y-2.5">
+              <div class="flex items-center justify-between rounded-xl border border-ink/8 bg-white px-4 py-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-gold"></span>
+                  <span class="text-[13px] font-semibold text-ink">0-to-1 Prototypes</span>
+                </div>
+                <span class="text-[12px] font-medium text-muted">ClaimSaathi</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-ink/8 bg-white px-4 py-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-navy"></span>
+                  <span class="text-[13px] font-semibold text-ink">Product Strategy</span>
+                </div>
+                <span class="text-[12px] font-medium text-muted">Roadmaps &amp; KPIs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FOCUS AREAS / TRUST STRIP (WHITE) ==================== -->
+    <section aria-label="Core Focus Areas" class="bg-white py-12 border-b border-ink/5">
+      <div class="mx-auto max-w-6xl px-6 md:px-8">
+        <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 text-ink/45 md:justify-between">
+          <span class="font-heading text-[16px] font-bold tracking-tight transition-colors hover:text-ink">Banking AI</span>
+          <span class="font-heading text-[16px] font-bold tracking-tight transition-colors hover:text-ink">FinTech</span>
+          <span class="font-heading text-[16px] font-bold tracking-tight transition-colors hover:text-ink">Payments</span>
+          <span class="font-heading text-[16px] font-bold tracking-tight transition-colors hover:text-ink">Product Teardowns</span>
+          <span class="font-heading text-[16px] font-bold tracking-tight transition-colors hover:text-ink">User Research</span>
+          <span class="font-heading text-[16px] font-bold tracking-tight transition-colors hover:text-ink">0-to-1 Prototyping</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CORE CAPABILITIES SECTION (BORDERED CONTAINER) ==================== -->
+    <section class="bg-white py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6 md:px-8">
+        <div class="rounded-3xl border border-ink/10 bg-white p-8 md:p-14">
+          <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <!-- Left Column -->
+            <div class="lg:col-span-5">
+              <p class="text-[14px] font-semibold text-coral">Core Capabilities</p>
+              <h2 class="mt-3 font-heading text-[clamp(1.9rem,3.2vw,2.65rem)] font-bold leading-[1.18] tracking-tight text-ink">
+                Product Leadership Trusted to Drive Growth
+              </h2>
+              <p class="mt-4 text-[15px] leading-[1.7] text-muted">
+                Bridging customer empathy, AI automation, and structured execution to ship reliable products in regulated environments.
+              </p>
+              <a href="#approach" class="btn-gold mt-8 inline-flex items-center gap-2 px-7 py-3 text-[14px]">
+                Explore Experience
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <!-- Right Column: 2x2 Grid -->
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-7">
+              <!-- Capability 1 -->
+              <div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cream text-ink">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-heading text-[18px] font-bold text-ink">AI &amp; Automation</h3>
+                <p class="mt-2 text-[14px] leading-[1.6] text-muted">Workflows, LLM integration, and operational efficiency across banking journeys.</p>
+              </div>
+
+              <!-- Capability 2 -->
+              <div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cream text-ink">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-heading text-[18px] font-bold text-ink">Product Strategy</h3>
+                <p class="mt-2 text-[14px] leading-[1.6] text-muted">Clear roadmaps, prioritization frameworks, and measurable KPI definitions.</p>
+              </div>
+
+              <!-- Capability 3 -->
+              <div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cream text-ink">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-heading text-[18px] font-bold text-ink">0-to-1 Prototyping</h3>
+                <p class="mt-2 text-[14px] leading-[1.6] text-muted">Rapid validation and privacy-first MVPs like ClaimSaathi.</p>
+              </div>
+
+              <!-- Capability 4 -->
+              <div>
+                <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cream text-ink">
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-heading text-[18px] font-bold text-ink">Data &amp; Teardowns</h3>
+                <p class="mt-2 text-[14px] leading-[1.6] text-muted">Funnel optimization, competitive analysis, and actionable UX teardowns.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT SECTION (WHITE) ==================== -->
+    <section id="about" class="bg-white pb-20 pt-4 md:pb-28">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-12 md:px-8">
+        <!-- Left: Stylized Card + Floating Navy Quote Card -->
+        <div class="relative md:col-span-6">
+          <div class="relative overflow-hidden rounded-3xl bg-cream p-10 sm:p-12">
+            <!-- Subtle decorative line -->
+            <svg class="pointer-events-none absolute top-4 left-4 h-24 w-24 text-white" viewBox="0 0 100 100" fill="none">
+              <path d="M10 80C30 40 50 60 80 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+
+            <div class="space-y-4">
+              <span class="inline-block rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-ink shadow-sm">
+                Cognizant &middot; EY &middot; AXA XL &middot; Optum
+              </span>
+              <h3 class="font-heading text-[28px] font-extrabold leading-tight text-ink">
+                10 Years Delivering Regulated Tech &amp; AI Products.
+              </h3>
+              <p class="text-[14px] leading-relaxed text-muted">
+                From healthcare claims and P&amp;C underwriting to UiPath RPA, Power Platform AI Builder, and Gemini LLM APIs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Floating Dark Navy Highlight Card -->
+          <div class="mt-5 rounded-2xl bg-navy p-6 text-white shadow-xl sm:absolute sm:-bottom-8 sm:-right-4 sm:mt-0 sm:max-w-xs">
+            <p class="font-heading text-[15px] font-bold text-gold">Product Philosophy</p>
+            <p class="mt-2 text-[14px] leading-relaxed text-white/85">
+              &ldquo;Focused on measurable impact, user empathy, and pragmatic execution.&rdquo;
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: About Bio -->
+        <div class="md:col-span-6 md:pl-4">
+          <p class="text-[14px] font-semibold text-coral">About Me</p>
+          <h2 class="mt-3 font-heading text-[clamp(1.9rem,3.4vw,2.65rem)] font-bold leading-[1.18] tracking-tight text-ink">
+            Pragmatic Product Manager &amp; Problem Solver
+          </h2>
+          <p class="mt-5 text-[15px] leading-[1.75] text-muted">
+            I partner with engineering, design, and business stakeholders to own the end-to-end Product Development Lifecycle (PDLC) for major banking clients. My work centers on banking AI automation, intelligent document processing, and building practical 0-to-1 prototypes like <strong class="font-semibold text-ink">ClaimSaathi</strong>.
+          </p>
+          <p class="mt-4 text-[15px] leading-[1.75] text-muted">
+            Outside of enterprise delivery, I write structured fintech product teardowns (CRED, Google Pay UPI Lite) and integrate mindfulness into leadership as a 1st-degree Reiki practitioner.
+          </p>
+          <a
+            href="https://www.linkedin.com/in/ankitbansal-pm"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-dark mt-8 inline-flex items-center gap-2 px-7 py-3.5 text-[14px]"
+          >
+            Connect on LinkedIn
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CASE STUDIES SECTION (#F0EFE9) ==================== -->
+    <section id="case-studies" class="bg-cream py-20 md:py-24">
+      <div class="mx-auto max-w-6xl px-6 md:px-8">
+        <div class="max-w-xl">
+          <p class="text-[14px] font-semibold text-coral">Featured Work</p>
+          <h2 class="mt-2 font-heading text-[clamp(1.9rem,3.5vw,2.65rem)] font-bold leading-[1.18] tracking-tight text-ink">
+            Product Case Studies &amp; Teardowns
+          </h2>
+        </div>
+
+        <!-- 2x2 Grid (2nd card highlighted in Golden Yellow #F9D783) -->
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Card 1 -->
+          <article
+            role="button"
+            tabindex="0"
+            data-project="banking-ai"
+            class="case-card group flex cursor-pointer flex-col justify-between rounded-2xl bg-white p-8 border border-ink/5 focus:outline-none focus:ring-2 focus:ring-ink"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="h-0.5 w-10 bg-ink"></div>
+                <span class="rounded-full bg-cream px-3 py-1 text-[12px] font-semibold text-ink/80">Enterprise AI</span>
+              </div>
+              <h3 class="mt-6 font-heading text-[22px] font-bold text-ink">Banking AI Automation</h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-muted">
+                Streamlining internal banking operations and customer workflows with AI-driven automation and governed LLM pipelines.
+              </p>
+            </div>
+            <div class="mt-8 flex items-center justify-end">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
+                <span aria-hidden="true">&#8599;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 2: Featured Yellow Card (Crito signature style!) -->
+          <article
+            role="button"
+            tabindex="0"
+            data-project="claimsaathi"
+            class="case-card group flex cursor-pointer flex-col justify-between rounded-2xl bg-gold p-8 border border-goldHover focus:outline-none focus:ring-2 focus:ring-ink"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="h-0.5 w-10 bg-ink"></div>
+                <span class="rounded-full bg-white/80 px-3 py-1 text-[12px] font-semibold text-ink">0-to-1 Prototype</span>
+              </div>
+              <h3 class="mt-6 font-heading text-[22px] font-bold text-ink">ClaimSaathi Prototype</h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-ink/80">
+                A 0-to-1 product prototype simplifying insurance claim assistance, package-rate mapping, and transparency for users.
+              </p>
+            </div>
+            <div class="mt-8 flex items-center justify-end">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
+                <span aria-hidden="true">&#8599;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article
+            role="button"
+            tabindex="0"
+            data-project="fintech-teardown"
+            class="case-card group flex cursor-pointer flex-col justify-between rounded-2xl bg-white p-8 border border-ink/5 focus:outline-none focus:ring-2 focus:ring-ink"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="h-0.5 w-10 bg-ink"></div>
+                <span class="rounded-full bg-cream px-3 py-1 text-[12px] font-semibold text-ink/80">Product Teardown</span>
+              </div>
+              <h3 class="mt-6 font-heading text-[22px] font-bold text-ink">FinTech Product Teardown</h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-muted">
+                Deep-dive UX and growth teardown identifying conversion bottlenecks and retention opportunities across CRED &amp; UPI Lite.
+              </p>
+            </div>
+            <div class="mt-8 flex items-center justify-end">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
+                <span aria-hidden="true">&#8599;</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article
+            role="button"
+            tabindex="0"
+            data-project="workflow-optimization"
+            class="case-card group flex cursor-pointer flex-col justify-between rounded-2xl bg-white p-8 border border-ink/5 focus:outline-none focus:ring-2 focus:ring-ink"
+          >
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="h-0.5 w-10 bg-ink"></div>
+                <span class="rounded-full bg-cream px-3 py-1 text-[12px] font-semibold text-ink/80">Operations</span>
+              </div>
+              <h3 class="mt-6 font-heading text-[22px] font-bold text-ink">Workflow &amp; Operational Optimization</h3>
+              <p class="mt-3 text-[15px] leading-[1.65] text-muted">
+                Reducing manual processing friction through structured product discovery, RPA automation, and iterative rollouts.
+              </p>
+            </div>
+            <div class="mt-8 flex items-center justify-end">
+              <span class="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
+                <span aria-hidden="true">&#8599;</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. WHY WORK WITH ME / APPROACH (WHITE) ==================== -->
+    <section id="approach" class="bg-white py-20 md:py-24">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-12 md:px-8">
+        <!-- Left: 4 Icon + Text Rows -->
+        <div class="md:col-span-6">
+          <p class="text-[14px] font-semibold text-coral">How I Work</p>
+          <h2 class="mt-2 font-heading text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-[1.18] tracking-tight text-ink">
+            Reasons Teams Rely on My Product Execution
+          </h2>
+
+          <div class="mt-9 space-y-6">
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-cream/60 text-ink">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-heading text-[17px] font-bold text-ink">Structured Discovery</h3>
+                <p class="mt-1 text-[14px] text-muted">Validating real user pain points before writing a single line of code.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-cream/60 text-ink">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-heading text-[17px] font-bold text-ink">Data-Informed Decisions</h3>
+                <p class="mt-1 text-[14px] text-muted">Pairing funnel analytics and KPI tracking with qualitative customer insights.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-cream/60 text-ink">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-heading text-[17px] font-bold text-ink">Cross-Functional Alignment</h3>
+                <p class="mt-1 text-[14px] text-muted">Uniting business, compliance, design, and engineering around clear outcomes.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-cream/60 text-ink">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-heading text-[17px] font-bold text-ink">Bias for Action</h3>
+                <p class="mt-1 text-[14px] text-muted">Shipping iterative MVPs quickly to learn fast and de-risk delivery.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3-Step Product Lifecycle Visual (Discover -> Build -> Measure) -->
+        <div class="md:col-span-6">
+          <div class="rounded-3xl bg-cream p-8 sm:p-10">
+            <p class="text-[12px] font-semibold uppercase tracking-widest text-muted">Product Lifecycle</p>
+            <h3 class="mt-1 font-heading text-[22px] font-bold text-ink">Discover &rarr; Build &rarr; Measure</h3>
+
+            <div class="mt-8 space-y-4">
+              <!-- Step 1 -->
+              <div class="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cream font-heading text-[18px] font-extrabold text-ink">01</span>
+                <div>
+                  <h4 class="font-heading text-[16px] font-bold text-ink">Discover</h4>
+                  <p class="text-[13px] text-muted">User research, problem framing, and opportunity sizing.</p>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="flex items-center gap-4 rounded-2xl bg-gold p-5 shadow-sm">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white font-heading text-[18px] font-extrabold text-ink">02</span>
+                <div>
+                  <h4 class="font-heading text-[16px] font-bold text-ink">Build</h4>
+                  <p class="text-[13px] text-ink/80">PRDs, prototyping, sprint execution, and AI guardrails.</p>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="flex items-center gap-4 rounded-2xl bg-navy p-5 text-white shadow-sm">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 font-heading text-[18px] font-extrabold text-gold">03</span>
+                <div>
+                  <h4 class="font-heading text-[16px] font-bold text-white">Measure</h4>
+                  <p class="text-[13px] text-white/75">Track adoption, FTE savings, conversion, and iterate.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. DARK FOOTER (#0E1021) ==================== -->
+  <footer id="contact" class="bg-navy text-white">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-20">
+      <div class="grid grid-cols-1 gap-12 md:grid-cols-12">
+        <!-- Brand Column -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-ink">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </span>
+            <span class="font-heading text-[20px] font-bold tracking-tight text-white">Ankit Bansal</span>
+          </div>
+          <p class="mt-5 max-w-sm text-[14px] leading-[1.7] text-white/65">
+            Product Manager specializing in banking AI automation, fintech workflows, and 0-to-1 product building. Based in Delhi, India.
+          </p>
+        </div>
+
+        <!-- Navigation Column -->
+        <div class="md:col-span-3 md:col-start-7">
+          <h4 class="font-heading text-[16px] font-bold text-white">Navigation</h4>
+          <ul class="mt-5 space-y-3 text-[14px] text-white/70">
+            <li><a href="#home" class="transition-colors hover:text-gold">Home</a></li>
+            <li><a href="#about" class="transition-colors hover:text-gold">About</a></li>
+            <li><a href="#case-studies" class="transition-colors hover:text-gold">Case Studies</a></li>
+            <li><a href="#approach" class="transition-colors hover:text-gold">Experience</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect Column -->
+        <div class="md:col-span-3">
+          <h4 class="font-heading text-[16px] font-bold text-white">Connect</h4>
+          <ul class="mt-5 space-y-3 text-[14px] text-white/70">
+            <li>
+              <a href="https://www.linkedin.com/in/ankitbansal-pm" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-gold">
+                LinkedIn &#8599;
+              </a>
+            </li>
+            <li>
+              <a href="mailto:ankit.bansal@example.com" class="transition-colors hover:text-gold">
+                Email &#8599;
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-gold">
+                GitHub &#8599;
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-[13px] text-white/55 sm:flex-row">
+        <p>&copy; 2026 Ankit Bansal. All Rights Reserved.</p>
+        <p>Built for GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CASE STUDY MODAL ==================== -->
+  <div
+    id="caseStudyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="modal-backdrop modal-hidden fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4 backdrop-blur-sm sm:p-6"
+  >
+    <div class="modal-panel relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-7 shadow-2xl sm:p-10">
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Close modal"
+        class="sticky top-0 float-right inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 bg-cream text-ink transition-colors hover:bg-gold"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span id="modalTag" class="inline-block rounded-full bg-gold px-3.5 py-1 text-[12px] font-semibold text-ink"></span>
+      <h3 id="modalTitle" class="mt-4 pr-10 font-heading text-[26px] font-bold leading-tight text-ink sm:text-[30px]"></h3>
+
+      <div class="mt-7 space-y-6 border-t border-ink/10 pt-6">
+        <div>
+          <h4 class="text-[12px] font-bold uppercase tracking-wider text-coral">Problem</h4>
+          <p id="modalProblem" class="mt-2 text-[15px] leading-[1.7] text-muted"></p>
+        </div>
+
+        <div>
+          <h4 class="text-[12px] font-bold uppercase tracking-wider text-ink">Approach</h4>
+          <p id="modalApproach" class="mt-2 text-[15px] leading-[1.7] text-muted"></p>
+        </div>
+
+        <div class="rounded-2xl bg-cream p-5">
+          <h4 class="text-[12px] font-bold uppercase tracking-wider text-ink">Key Metrics &amp; Outcomes</h4>
+          <p id="modalOutcomes" class="mt-2 text-[15px] leading-[1.65] text-ink"></p>
+        </div>
+
+        <div>
+          <h4 class="text-[12px] font-bold uppercase tracking-wider text-ink">Learnings</h4>
+          <p id="modalLearnings" class="mt-2 text-[15px] leading-[1.7] text-muted"></p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex justify-end">
+        <button id="modalDoneBtn" type="button" class="btn-dark px-6 py-2.5 text-[14px]">
+          Close Case Study
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JS ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const CASE_STUDIES = {
+        'banking-ai': {
+          tag: 'Enterprise AI • Banking',
+          title: 'Banking AI Automation',
+          problem:
+            'Major banking clients relied on manual document review and fragmented exception handling across high-volume customer workflows, driving elevated FTE effort and slow turnaround times.',
+          approach:
+            'Led the end-to-end PDLC and AI product roadmap using Microsoft Power Platform AI Builder and Gemini LLM APIs, embedding data privacy governance, RAG checks, and human-in-the-loop validation to mitigate hallucinations.',
+          outcomes:
+            'Significantly reduced manual FTE effort, accelerated document turnaround across core banking journeys, and established a repeatable governance framework for scaling AI automation.',
+          learnings:
+            'In regulated BFSI environments, trust and auditability matter just as much as model accuracy. Designing clear human fallback paths early dramatically improved stakeholder adoption.'
+        },
+        'claimsaathi': {
+          tag: '0-to-1 Prototype • HealthTech',
+          title: 'ClaimSaathi Prototype',
+          problem:
+            'Delhi government employees and teachers faced confusing DGEHS medical reimbursement rules, manual CGHS package-rate comparisons, and error-prone paper checklists that delayed legitimate claims.',
+          approach:
+            'Built a zero-retention, non-PII client-side MVP that verifies eligibility, maps hospital bills against CGHS/DGEHS Delhi package rates, and generates print-ready regulatory forms (Annexure-I and Revised Medical 2004 Form).',
+          outcomes:
+            'Eliminated guesswork during claim preparation, reduced checklist errors, and proved that privacy-by-design tools can simplify complex civic workflows without storing sensitive medical data.',
+          learnings:
+            'Users value speed and zero-friction privacy above feature bloat. Focusing on a single, rock-solid print-ready output drove far higher clarity than building a heavy account-based portal.'
+        },
+        'fintech-teardown': {
+          tag: 'Product Teardown • FinTech',
+          title: 'FinTech Product Teardown',
+          problem:
+            'High-frequency fintech apps like CRED and Google Pay UPI Lite face constant tension between frictionless utility, sustained reward value, and adoption across everyday payment habits.',
+          approach:
+            'Conducted structured UX and growth teardowns—mapping user personas, happy paths, competitive payment rails (Amazon Pay, PhonePe Wallet, UPI Lite X, e-Rupee), funnel friction points, and north-star metrics.',
+          outcomes:
+            'Translated qualitative UX friction into prioritized, metric-backed product recommendations aimed at improving repeat payment frequency, reward clarity, and small-value payment adoption.',
+          learnings:
+            'Small UX frictions—like top-up anxiety or unclear reward redemption—compound rapidly at scale. Aligning incentives with real user mental models is key to durable retention.'
+        },
+        'workflow-optimization': {
+          tag: 'Operations • Automation',
+          title: 'Workflow & Operational Optimization',
+          problem:
+            'Cross-functional delivery teams struggled with repetitive manual reporting, fragmented underwriting/policy handoffs, and inconsistent operational visibility.',
+          approach:
+            'Executed structured discovery workshops across enterprise teams, deploying UiPath RPA automations, Power BI dashboards, and iterative process rollouts aligned to clear SLA targets.',
+          outcomes:
+            'Reduced manual processing friction, improved executive visibility through real-time MIS dashboards, and freed operational capacity for higher-value decision making.',
+          learnings:
+            'Process simplification must always precede automation. Fixing unclear handoffs before deploying bots or dashboards prevents teams from automating inefficiency.'
+        }
+      };
+
+      const modal = document.getElementById('caseStudyModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalDoneBtn = document.getElementById('modalDoneBtn');
+      const modalTag = document.getElementById('modalTag');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalProblem = document.getElementById('modalProblem');
+      const modalApproach = document.getElementById('modalApproach');
+      const modalOutcomes = document.getElementById('modalOutcomes');
+      const modalLearnings = document.getElementById('modalLearnings');
+
+      function openModal(id) {
+        const data = CASE_STUDIES[id];
+        if (!data) return;
+        modalTag.textContent = data.tag;
+        modalTitle.textContent = data.title;
+        modalProblem.textContent = data.problem;
+        modalApproach.textContent = data.approach;
+        modalOutcomes.textContent = data.outcomes;
+        modalLearnings.textContent = data.learnings;
+        modal.classList.remove('modal-hidden');
+        document.body.style.overflow = 'hidden';
+        closeModalBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.add('modal-hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.case-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          openModal(card.getAttribute('data-project'));
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(card.getAttribute('data-project'));
+          }
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeModal);
+      modalDoneBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.classList.contains('modal-hidden')) closeModal();
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMenuOpen(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuIconOpen.classList.toggle('hidden', open);
+        menuIconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        setMenuOpen(mobileMenu.classList.contains('hidden'));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

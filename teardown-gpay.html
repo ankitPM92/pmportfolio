@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Teardown: Google Pay UPI Lite | Ankit Bansal</title>
+  <style>
+    :root { --bg: #ffffff; --surface: #f7f8fa; --text: #111827; --muted: #4b5563; --border: #e5e7eb; --accent: #1d4ed8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .container { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+    a.back { display: inline-block; margin-bottom: 24px; color: var(--accent); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 8px; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.3rem; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    p, li { color: #1f2937; }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    .callout { background: var(--surface); border-left: 4px solid var(--accent); padding: 16px 20px; border-radius: 6px; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--border); padding: 12px; text-align: left; vertical-align: top; }
+    th { background: var(--surface); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← Back to Portfolio</a>
+    <h1>Product Teardown: Google Pay — UPI Lite</h1>
+    <div class="meta">
+      <strong>Author:</strong> Ankit Bansal &nbsp;|&nbsp;
+      <strong>Domain:</strong> Fintech / Payments (India) &nbsp;|&nbsp;
+      <strong>Scope:</strong> Activation, Top-Up &amp; Sub-₹1,000 Checkout
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <div class="callout">
+      UPI Lite effectively solves high-frequency PIN friction and offloads micro-transactions from bank Core Banking Systems (CBS). However, mainstream adoption is held back by <strong>wallet-trust anxiety</strong> and <strong>manual payment switching</strong>. <strong>Primary Recommendation:</strong> Introduce a user-configurable <em>lower</em> PIN-less safety cap (up to the ₹1,000 NPCI limit) alongside clear balance-recovery reassurance on the top-up screen.
+    </div>
+
+    <h2>2. Product Overview &amp; Scope</h2>
+    <p><strong>What it is:</strong> An NPCI-backed on-device wallet inside Google Pay enabling PIN-less payments for low-value, high-frequency transactions (up to ₹1,000 per payment and ₹5,000 wallet balance).</p>
+    <p><strong>In Scope:</strong> Discovery, wallet activation, top-up flow, and sub-₹1,000 QR payment checkout.</p>
+    <p><strong>Out of Scope:</strong> Standard bank-to-bank UPI, credit card on UPI, and merchant-side settlement.</p>
+
+    <h2>3. Problem Statement (3 Layers)</h2>
+    <ul>
+      <li><strong>User Problem (Speed &amp; Security):</strong> Entering a 4- or 6-digit UPI PIN 10–15 times a day in crowded public spaces creates shoulder-surfing anxiety—especially when the primary salary account is linked to GPay. It also clutters bank passbooks with dozens of ₹20–₹200 micro-entries.</li>
+      <li><strong>System / Ecosystem Problem:</strong> High-volume micro-transactions overload bank Core Banking Systems (CBS), driving peak-hour technical declines.</li>
+      <li><strong>Business Goal (GPay):</strong> Increase daily transaction frequency, improve payment success rates, and reduce drop-offs on small-ticket spends.</li>
+    </ul>
+
+    <h2>4. Target User Persona</h2>
+    <p><strong>Rajesh | 29, Corporate Employee (Delhi)</strong></p>
+    <ul>
+      <li><strong>Context:</strong> Lives in a rented flat and links his primary salary account to Google Pay.</li>
+      <li><strong>Spending Behavior:</strong> Makes ~10 micro-payments/day (e.g., ₹20 at tea/tobacco stalls) and 2–3 food/snack payments/day (₹50–₹500).</li>
+      <li><strong>Core Job-to-be-Done:</strong> <em>"I want to pay quickly for small daily expenses without repeatedly exposing my salary account PIN in public."</em></li>
+    </ul>
+
+    <h2>5. User Journey &amp; Inline Friction Points</h2>
+    <ol>
+      <li><strong>Discovery &amp; Entry:</strong> Open GPay → Tap the <strong>UPI Lite</strong> icon/banner.</li>
+      <li><strong>Wallet Activation:</strong> Select an eligible bank account → Agree to NPCI terms.</li>
+      <li><strong>Top-Up:</strong> Load ₹50 to ₹5,000 into the on-device wallet.
+        <br /><em>Friction #1 (Trust / Mental Model):</em> Users accustomed to direct bank-to-bank UPI hesitate to "lock" money in a separate wallet, fearing loss if their phone is lost or reset.</li>
+      <li><strong>Checkout:</strong> Scan merchant QR code → Enter amount (under ₹1,000).</li>
+      <li><strong>Payment Mode Selection:</strong> Confirm payment source is toggled to <strong>UPI Lite</strong>.
+        <br /><em>Friction #2 (Manual Switching &amp; Exhaustion):</em> If the toggle defaults to the bank account—or wallet balance falls below the bill amount—users are forced back into the standard PIN flow.</li>
+      <li><strong>Completion:</strong> Tap <strong>Pay / Okay</strong> → Instant confirmation without a PIN.</li>
+    </ol>
+    <p><strong>What Works Well:</strong> Keeping UPI Lite opt-in preserves trust for cautious users, and consolidating micro-spends into a single top-up keeps the bank passbook clean.</p>
+
+    <h2>6. Proposed Solutions &amp; Trade-Offs</h2>
+    <table>
+      <thead>
+        <tr><th>Proposed Solution</th><th>Why It Matters</th><th>Trade-Off / Constraint</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Custom Lower Safety Cap</strong></td>
+          <td>Lets cautious users cap PIN-less spends at a comfortable limit (e.g., ₹200) while keeping the ₹1,000 NPCI ceiling available for power users.</td>
+          <td><strong>Extra setup step:</strong> Adds one more preference toggle during onboarding, which could slightly slow activation for users who just want defaults.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Inline Balance-Recovery Banner</strong></td>
+          <td>One-line explainer on the "Add Money" screen clarifying how wallet balances are recovered or refunded if a device is lost or changed.</td>
+          <td><strong>Screen density:</strong> Slightly increases copy on a clean payment screen; must stay concise to avoid visual clutter.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Smart Top-Up Nudges + Autopay</strong></td>
+          <td>Prompts seamless replenishment via UPI Lite Autopay when balance drops below a user-defined threshold.</td>
+          <td><strong>Consent &amp; anxiety:</strong> Auto-debits can trigger pushback from budget-conscious users unless capped clearly with one-tap pause controls.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7. Success Metrics Framework</h2>
+    <ul>
+      <li><strong>North Star Metric:</strong> % of eligible sub-₹1,000 transactions completed via UPI Lite (plus activation-to-first-payment conversion rate).</li>
+      <li><strong>Efficiency Metric:</strong> Median <strong>Time-to-Pay</strong> (seconds from QR scan to success screen), benchmarked against the standard PIN flow.</li>
+      <li><strong>Guardrail Metrics:</strong>
+        <ul>
+          <li>Technical decline rate on sub-₹1,000 transactions.</li>
+          <li>Wallet-exhaustion fallback rate (% of attempts bounced back to the PIN flow).</li>
+          <li>Support ticket volume for "stuck/missing wallet balance" or unauthorized micro-debits.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>8. Final Verdict</h2>
+    <div class="callout">
+      UPI Lite delivers well on speed and CBS offloading for high-frequency, low-value payments. To unlock mainstream adoption, Google Pay should reduce the psychological barrier of "locking money in a wallet" by shipping <strong>customizable lower safety caps</strong> and clearer <strong>balance-recovery reassurance</strong> right inside the top-up flow.
+    </div>
+  </div>
+</body>
+</html>
